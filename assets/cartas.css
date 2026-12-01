@@ -157,9 +157,11 @@ img{display:block;max-width:100%;height:auto}
 
 .hero--portrait .hero__title{
   margin-left:auto;
-  text-align:left;
-  padding:clamp(24px,8vh,110px) clamp(20px,6vw,86px) clamp(20px,5vw,44px);
-  font-size:clamp(2.3rem,10vw,7rem);
+  text-align:right;
+  padding:clamp(64px,26svh,240px) clamp(18px,5vw,72px) clamp(20px,5vw,44px);
+  /* El titular del PDF es un rótulo grande, dos letras por línea */
+  font-size:clamp(2.6rem,10vh,8rem);
+  font-size:clamp(2.6rem,min(13vw,10svh),8rem);
 }
 
 .hero__title span{display:block}
@@ -218,6 +220,13 @@ img{display:block;max-width:100%;height:auto}
   line-height:1.35;
 }
 
+/* La "at" del logotipo va en minúscula y más pequeña, como en el PDF */
+.wordmark-at{
+  font-size:.58em;
+  letter-spacing:.06em;
+  text-transform:lowercase;
+}
+
 .intro__grid{
   display:grid;
   gap:24px;
@@ -230,9 +239,25 @@ img{display:block;max-width:100%;height:auto}
 
 .intro__text p + p{margin-top:10px}
 
+.intro__when{align-self:start; justify-self:start}
+
+@media (min-width:600px){
+  .intro__when{justify-self:end}
+}
+
+.intro__when-title{
+  margin-bottom:6px;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-align:right;
+  color:var(--muted);
+}
+
 .intro__dates{
   display:grid;
-  grid-template-columns:auto auto;
+  grid-template-columns:max-content max-content;
+  justify-content:start;
   gap:2px 16px;
   align-self:start;
   font-size:15px;
@@ -382,12 +407,15 @@ img{display:block;max-width:100%;height:auto}
   color:var(--muted);
 }
 
-.footer__note{
+.footer__note,
+.intro__note{
   margin-top:10px;
   font-size:.85em;
   color:var(--faint);
   text-align:center;
 }
+
+.intro__note{margin-top:clamp(24px,5vw,36px)}
 
 /* ---------- Impresión ---------- */
 

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Take away · Carta de Popina</title>
-<meta name="description" content="Carta de take away de Popina: jamón ibérico, croquetas, bullabesa, canelones, polarda y trufas de chocolate. Pedidos hasta el 14 de diciembre.">
-<meta name="theme-color" content="#4e4b48">
+<meta name="description" content="Carta de take away de Popina: jamón ibérico, croquetas, bullabesa, canelones, polarda y trufas de chocolate. Pedidos del 9 de noviembre al 14 de diciembre.">
+<meta name="theme-color" content="#003667">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Take away · Carta de Popina">
 <meta property="og:description" content="Carta de take away de Popina para estas fiestas.">
-<meta property="og:image" content="../assets/cartas/take-away-portada-1124.webp"><!-- TODO: URL absoluta al publicar -->
+<meta property="og:image" content="../assets/cartas/take-away-portada-2026-1124.webp"><!-- TODO: URL absoluta al publicar -->
 <meta property="og:locale" content="es_ES">
 
 <link rel="preload" href="../assets/gibson-thin.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,26 +20,27 @@
   }
 </script>
 </head>
-<body style="--ink:#4e4b48;--muted:#7a6e66;--faint:#6f655f;--accent:#ee0000;--page:#f4f3f1;--line:rgba(78,75,72,.18)">
+<body style="--ink:#003667;--muted:#2b5a86;--faint:#4a6a86;--page:#f4f6f9;--line:rgba(0,54,103,.18)">
 <a class="skip" href="#carta">Ir a la carta</a>
 
 <header class="brandbar">
   <a class="brandbar__brand" href="../index.html">Popina</a>
   <a class="brandbar__link" href="../index.html">Cartas</a>
-  <a class="brandbar__link" href="../assets/take-away.pdf" download>Descargar PDF</a>
+  <a class="brandbar__link" href="../assets/take-away-2026.pdf" download>Descargar PDF</a>
 </header>
 
 <main>
   <div class="hero hero--portrait">
-    <img class="hero__img" src="../assets/cartas/take-away-portada-1124.webp"
-         srcset="../assets/cartas/take-away-portada-800.webp 800w, ../assets/cartas/take-away-portada-1124.webp 1124w"
+    <img class="hero__img" src="../assets/cartas/take-away-portada-2026-1124.webp"
+         srcset="../assets/cartas/take-away-portada-2026-800.webp 800w, ../assets/cartas/take-away-portada-2026-1124.webp 1124w"
          sizes="100vw" alt="" width="1124" height="1685" fetchpriority="high" decoding="async">
     <div class="hero__shade"></div>
     <h1 class="hero__title">
-      <span>Popina</span>
-      <span class="is-accent">X-Mas</span>
-      <span>Take</span>
-      <span>Away</span>
+      <span class="sr-only">Take away</span>
+      <span aria-hidden="true">Ta</span>
+      <span aria-hidden="true">Ke</span>
+      <span aria-hidden="true">Aw</span>
+      <span aria-hidden="true">Ay</span>
     </h1>
   </div>
 
@@ -50,24 +51,28 @@
 
     <section class="section">
       <div>
-        <p class="intro__logo">Popina X-Mas<br>Take away</p>
+        <p class="intro__logo">Popina <span class="wordmark-at">at</span> Home</p>
         <div class="intro__grid">
           <div class="intro__text">
             <p>Nos gustaría ser parte de vuestras fiestas de Navidad. Por fin Marc se puso a trabajar&hellip;</p>
           </div>
-          <dl class="intro__dates">
-            <dt>Hasta</dt><dd>14 Dic</dd>
-            <dt>Recogida</dt><dd>16 Dic</dd>
-          </dl>
+          <div class="intro__when">
+            <p class="intro__when-title">Pedidos</p>
+            <dl class="intro__dates">
+              <dt>Desde</dt><dd>09 Nov</dd>
+              <dt>Hasta</dt><dd>14 Dic</dd>
+              <dt>Recogida</dt><dd>16 Dic</dd>
+            </dl>
+          </div>
         </div>
+        <p class="intro__note">*para pedidos hablar con Rebeca*</p>
       </div>
     </section>
 
     <section class="section" id="carta">
       <div class="menu-head">
         <h2 class="menu-head__title">
-          <span>Popina X-Mas</span>
-          <span>Take away*</span>
+          <span>Popina <span class="wordmark-at">at</span> Home</span>
         </h2>
       </div>
 
@@ -133,7 +138,6 @@
 
     <footer class="footer">
       <p class="footer__thanks">Gracias.</p>
-      <p class="footer__note">*para pedidos hablar con Rebeca*</p>
     </footer>
   </div>
 </main>
