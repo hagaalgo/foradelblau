@@ -1,0 +1,239 @@
+/* Carta de desayunos de Popina.
+   Reproduce a escala el PDF original de Canva (páginas apaisadas de 1440 × 810 pt).
+   Cada página es un lienzo con proporción fija: todas las medidas del PDF se
+   expresan en puntos y se convierten a px con la unidad --u (1 pt del diseño). */
+
+/* Los cinco pesos son los subconjuntos incrustados en el propio PDF */
+@font-face{
+  font-family:"Gibson Desayunos";
+  src:url("cartas/desayunos-gibson-thin.woff2") format("woff2");
+  font-weight:100; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Gibson Desayunos";
+  src:url("cartas/desayunos-gibson-light.woff2") format("woff2");
+  font-weight:300; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Gibson Desayunos";
+  src:url("cartas/desayunos-gibson-regular.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Gibson Desayunos";
+  src:url("cartas/desayunos-gibson-medium.woff2") format("woff2");
+  font-weight:500; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Gibson Desayunos";
+  src:url("cartas/desayunos-gibson-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  background:#0b0b0b;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  background:#0b0b0b;
+  color:#013668;
+  font-family:"Gibson Desayunos","Gibson Thin","Lato","Helvetica Neue",Arial,sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+a{color:inherit}
+img{display:block;max-width:100%}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* ---------- Barra del sitio (no forma parte de la carta) ---------- */
+
+.brandbar{
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:calc(8px + env(safe-area-inset-top)) 20px 8px;
+  color:#fff;
+}
+
+.brandbar__brand{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-right:auto;
+  font-size:13px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.brandbar__link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 2px;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:rgba(255,255,255,.7);
+}
+
+.brandbar__link:hover{color:#fff}
+
+.is-embed .brandbar,
+.is-embed .skip{display:none}
+
+.skip{
+  position:absolute;
+  left:-9999px;
+  z-index:9;
+  padding:10px 16px;
+  background:#fff;
+  color:#013668;
+}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- Lienzo de las páginas ---------- */
+
+/* Ancho de página: el mayor posible sin pasar del alto de la ventana,
+   como un visor de PDF (máx. 1280 px). */
+.doc{
+  width:min(100%,1280px,calc(100svh * 1440 / 810));
+  margin:0 auto;
+  padding-bottom:clamp(12px,3vw,28px);
+}
+
+.page{
+  position:relative;
+  container-type:inline-size;
+  aspect-ratio:1440 / 810;
+  overflow:hidden;
+  background:#fff;
+  margin-bottom:clamp(10px,2vw,20px);
+  box-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+
+.page:last-child{margin-bottom:0}
+
+/* 1 unidad = 1 pt del PDF */
+.page__canvas{
+  position:absolute;
+  inset:0;
+  --u:calc(100cqw / 1440);
+}
+
+/* Navegadores sin container queries: la misma unidad, calculada desde el ancho
+   de la página que fija .doc. */
+@supports not (container-type:inline-size){
+  .page__canvas{
+    --u:calc(min(100vw,1280px,100svh * 1440 / 810) / 1440);
+  }
+}
+
+/* Pesos */
+.ff-thin{font-family:"Gibson Desayunos";font-weight:100}
+.ff-light{font-family:"Gibson Desayunos";font-weight:300}
+.ff-reg{font-family:"Gibson Desayunos";font-weight:400}
+.ff-med{font-family:"Gibson Desayunos";font-weight:500}
+.ff-bold{font-family:"Gibson Desayunos";font-weight:700}
+
+/* Texto de una línea, colocado por su línea base (como en el PDF) */
+.t{
+  position:absolute;
+  left:calc(var(--x,0) * var(--u));
+  top:calc(var(--y) * var(--u) - var(--s) * var(--u) * .8);
+  font-size:calc(var(--s) * var(--u));
+  line-height:1;
+  letter-spacing:calc(var(--trk,0) * var(--u));
+  white-space:pre;
+}
+
+/* Filetes y cuadros de la leyenda o de las secciones */
+.bar{
+  position:absolute;
+  left:calc(var(--x) * var(--u));
+  top:calc(var(--y) * var(--u));
+  width:calc(var(--w) * var(--u));
+  height:calc(var(--h) * var(--u));
+  background:#013668;
+}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+/* ---------- Portada ---------- */
+
+.cover__photo{
+  position:absolute;
+  left:0;
+  top:calc(-7.611 * var(--u));
+  width:calc(1446 * var(--u));
+  height:calc(963.75 * var(--u));
+  max-width:none;
+}
+
+.cover__title{
+  color:#fff;
+  font-family:"Gibson Desayunos";
+  font-weight:500;
+  /* Sombra suave para separar la letra del fondo de la foto (escala con el texto) */
+  text-shadow:
+    0 .03em .07em rgba(0,0,0,.55),
+    0 0 .16em rgba(0,0,0,.35);
+}
+
+.cover__logo{
+  position:absolute;
+  left:calc(896.066 * var(--u));
+  top:calc(653.259 * var(--u));
+  width:calc(477.966 * var(--u));
+  height:calc(103.84 * var(--u));
+  max-width:none;
+}
+
+/* ---------- Carta ---------- */
+
+.legend__label{color:#21409a}
+
+.badge-letter{color:#fff}
+
+.course__title{color:#173053}
+
+.dishes,
+.supps__list{list-style:none}
+
+/* ---------- Impresión: una página del PDF por hoja ---------- */
+
+@page{size:1440pt 810pt;margin:0}
+
+@media print{
+  html,body{background:#fff}
+  .brandbar,.skip{display:none}
+  .doc{width:1440pt;padding:0}
+  .page{
+    width:1440pt;
+    height:810pt;
+    aspect-ratio:auto;
+    margin:0;
+    box-shadow:none;
+    break-after:page;
+    page-break-after:always;
+  }
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .page__canvas{--u:1pt}
+}

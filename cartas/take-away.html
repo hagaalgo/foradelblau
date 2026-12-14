@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Take away · Carta de Popina</title>
 <meta name="description" content="Carta de take away de Popina: jamón ibérico, croquetas, bullabesa, canelones, polarda y trufas de chocolate. Pedidos del 9 de noviembre al 14 de diciembre.">
-<meta name="theme-color" content="#003667">
+<meta name="theme-color" content="#0b0b0b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Take away · Carta de Popina">
 <meta property="og:description" content="Carta de take away de Popina para estas fiestas.">
@@ -13,14 +13,16 @@
 <meta property="og:locale" content="es_ES">
 
 <link rel="preload" href="../assets/gibson-thin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/cartas.css">
+<link rel="preload" href="../assets/cartas/gibson-regular-carta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/cartas/gibson-medium-carta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/cartas-take-away.css">
 <script>
   if (new URLSearchParams(location.search).has('embed')) {
     document.documentElement.classList.add('is-embed');
   }
 </script>
 </head>
-<body style="--ink:#003667;--muted:#2b5a86;--faint:#4a6a86;--page:#f4f6f9;--line:rgba(0,54,103,.18)">
+<body>
 <a class="skip" href="#carta">Ir a la carta</a>
 
 <header class="brandbar">
@@ -29,117 +31,122 @@
   <a class="brandbar__link" href="../assets/take-away-2026.pdf" download>Descargar PDF</a>
 </header>
 
-<main>
-  <div class="hero hero--portrait">
-    <img class="hero__img" src="../assets/cartas/take-away-portada-2026-1124.webp"
-         srcset="../assets/cartas/take-away-portada-2026-800.webp 800w, ../assets/cartas/take-away-portada-2026-1124.webp 1124w"
-         sizes="100vw" alt="" width="1124" height="1685" fetchpriority="high" decoding="async">
-    <div class="hero__shade"></div>
-    <h1 class="hero__title">
-      <span class="sr-only">Take away</span>
-      <span aria-hidden="true">Ta</span>
-      <span aria-hidden="true">Ke</span>
-      <span aria-hidden="true">Aw</span>
-      <span aria-hidden="true">Ay</span>
-    </h1>
-  </div>
+<main class="doc" id="carta">
 
-  <div class="sheet">
-    <img class="intro__photo" src="../assets/cartas/take-away-intro-1288.webp"
-         srcset="../assets/cartas/take-away-intro-800.webp 800w, ../assets/cartas/take-away-intro-1288.webp 1288w"
-         sizes="(min-width: 760px) 760px, 100vw" alt="" width="1288" height="1288" loading="lazy" decoding="async">
-
-    <section class="section">
-      <div>
-        <p class="intro__logo">Popina <span class="wordmark-at">at</span> Home</p>
-        <div class="intro__grid">
-          <div class="intro__text">
-            <p>Nos gustaría ser parte de vuestras fiestas de Navidad. Por fin Marc se puso a trabajar&hellip;</p>
-          </div>
-          <div class="intro__when">
-            <p class="intro__when-title">Pedidos</p>
-            <dl class="intro__dates">
-              <dt>Desde</dt><dd>09 Nov</dd>
-              <dt>Hasta</dt><dd>14 Dic</dd>
-              <dt>Recogida</dt><dd>16 Dic</dd>
-            </dl>
-          </div>
-        </div>
-        <p class="intro__note">*para pedidos hablar con Rebeca*</p>
+  <!-- Página 1 del PDF: portada -->
+  <section class="page page--cover" aria-label="Portada">
+    <div class="page__canvas">
+      <img class="cover__photo"
+           src="../assets/cartas/take-away-portada-2026-1124.webp"
+           srcset="../assets/cartas/take-away-portada-2026-800.webp 800w, ../assets/cartas/take-away-portada-2026-1124.webp 1124w"
+           sizes="100vw" alt="" width="1124" height="1685" fetchpriority="high" decoding="async">
+      <img class="cover__shadow cover__shadow--top" src="../assets/cartas/take-away-sombra-arriba.webp"
+           alt="" width="281" height="397" aria-hidden="true" decoding="async">
+      <img class="cover__shadow cover__shadow--bottom" src="../assets/cartas/take-away-sombra-abajo.webp"
+           alt="" width="328" height="396" aria-hidden="true" decoding="async">
+      <h1 class="sr-only">Take away</h1>
+      <div aria-hidden="true">
+        <span class="t cover__letter" style="--x:330.200;--y:213.001;--s:39.333">T</span>
+        <span class="t cover__letter" style="--x:358.070;--y:213.001;--s:39.333">A</span>
+        <span class="t cover__letter" style="--x:330.200;--y:267.617;--s:39.333">K</span>
+        <span class="t cover__letter" style="--x:364.062;--y:267.617;--s:39.333">E</span>
+        <span class="t cover__letter cover__letter--medium" style="--x:326.220;--y:352.106;--s:39.333">A</span>
+        <span class="t cover__letter cover__letter--medium" style="--x:358.505;--y:352.106;--s:39.333">W</span>
+        <span class="t cover__letter cover__letter--medium" style="--x:326.220;--y:406.722;--s:39.333">A</span>
+        <span class="t cover__letter cover__letter--medium" style="--x:365.206;--y:406.722;--s:39.333">Y</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="carta">
-      <div class="menu-head">
-        <h2 class="menu-head__title">
-          <span>Popina <span class="wordmark-at">at</span> Home</span>
-        </h2>
+  <!-- Página 2 del PDF: presentación y fechas -->
+  <section class="page page--intro" aria-labelledby="intro-title">
+    <div class="page__canvas">
+      <div class="intro__photo">
+        <img src="../assets/cartas/take-away-intro-1288.webp"
+             srcset="../assets/cartas/take-away-intro-800.webp 800w, ../assets/cartas/take-away-intro-1288.webp 1288w"
+             sizes="(min-width: 760px) 760px, 100vw" alt="" width="1288" height="1288" loading="lazy" decoding="async">
       </div>
+
+      <h2 class="wordmark" id="intro-title" aria-label="Popina at Home">
+        <span class="wordmark__part" style="--x:79.782;--y:464.038">POPINA</span>
+        <span class="wordmark__part" style="--x:233.612;--y:464.038">HOME</span>
+        <span class="wordmark__at" style="--x:212.021;--y:460.106;--s:14" aria-hidden="true">at</span>
+      </h2>
+
+      <p class="intro__text" style="--y:500.33">Nos gustaría ser parte de<br>vuestras fiestas de navidad.</p>
+      <p class="intro__text" style="--y:532.89">Por fin Marc se puso a<br>trabajar...</p>
+
+      <p class="t t--r" style="--r:87.65;--y:495.026;--s:9.333">Pedidos</p>
+
+      <dl class="dates">
+        <dt class="t" style="--x:245.836;--y:507.070;--s:10;--trk:.697">Desde</dt>
+        <dd class="t t--r" style="--r:87.65;--y:505.709;--s:9.333;--trk:.45">09 Nov</dd>
+        <dt class="t" style="--x:245.836;--y:526.050;--s:10;--trk:.697">Hasta</dt>
+        <dd class="t t--r" style="--r:87.65;--y:524.880;--s:9.333;--trk:.45">14 Dic</dd>
+        <dt class="t" style="--x:245.836;--y:545.210;--s:10;--trk:.697">Recogida</dt>
+        <dd class="t t--r" style="--r:87.65;--y:543.393;--s:9.333;--trk:.45">16 Dic</dd>
+      </dl>
+
+      <p class="intro__note">*para pedidos hablar con Rebeca*</p>
+    </div>
+  </section>
+
+  <!-- Página 3 del PDF: la carta -->
+  <section class="page page--menu" aria-labelledby="carta-title">
+    <div class="page__canvas">
+      <h2 class="wordmark" id="carta-title" aria-label="Popina at Home">
+        <span class="wordmark__part" style="--x:85.861;--y:101.734">POPINA</span>
+        <span class="wordmark__part" style="--x:240.119;--y:101.734">HOME</span>
+        <span class="wordmark__at" style="--x:216.413;--y:99.115;--s:14" aria-hidden="true">at</span>
+      </h2>
 
       <ul class="dishes">
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Jamón ibérico de bellota</h3>
-            <p class="dish__price"><data value="12.20">12,20&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">al 60% | 90 gr.</p>
+        <li class="dish" style="--y:152.410">
+          <h3 class="dish__name">JAMÓN IBÉRICO DE BELLOTA</h3>
+          <p class="dish__price">12,20 €</p>
+          <p class="dish__note" style="--ng:11.73">al 60%  |  90 gr.</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Croquetas de pollo rustido</h3>
-            <p class="dish__price"><data value="8.00">8,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">10 unidades</p>
+        <li class="dish" style="--y:198.500">
+          <h3 class="dish__name">CROQUETAS DE POLLO RUSTIDO</h3>
+          <p class="dish__price">8,00 €</p>
+          <p class="dish__note" style="--ng:13.65">10 unidades</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Croquetas de jamón ibérico</h3>
-            <p class="dish__price"><data value="8.00">8,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">10 unidades</p>
+        <li class="dish" style="--y:225.990">
+          <h3 class="dish__name">CROQUETAS DE JAMÓN IBÉRICO.</h3>
+          <p class="dish__price">8,00 €</p>
+          <p class="dish__note" style="--ng:12.54">10 unidades</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Bullabesa con tartar de gamba, calamar y picatostes</h3>
-            <p class="dish__price"><data value="15.00">15,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">por unidad</p>
+        <li class="dish" style="--y:272.600">
+          <h3 class="dish__name">BULLABESA CON TARTAR DE<br>GAMBA, CALAMAR Y PICATOSTES</h3>
+          <p class="dish__price">15,00 €</p>
+          <p class="dish__note" style="--ng:11.64">por unidad</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Canelones de rustido con foie fresco y bechamel de ceps</h3>
-            <p class="dish__price"><data value="10.00">10,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">4 unidades</p>
+        <li class="dish" style="--y:328.940">
+          <h3 class="dish__name">CANELONES DE RUSTIDO CON<br>FOIE FRESCO Y BECHAMEL DE<br>CEPS</h3>
+          <p class="dish__price">10,00 €</p>
+          <p class="dish__note" style="--ng:11.18">4 unidades</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Polarda rellena con brie y trufa con patata confitada</h3>
-            <p class="dish__price"><data value="10.00">10,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">por unidad</p>
+        <li class="dish" style="--y:387.690">
+          <h3 class="dish__name">POLARDA RELLENA CON BRIE Y<br>TRUFA CON PATATA CONFITADA.</h3>
+          <p class="dish__price">10,00 €</p>
+          <p class="dish__note" style="--ng:11.52">por unidad</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Rustido de pollo tradicional con ciruelas y frutos secos</h3>
-            <p class="dish__price"><data value="12.00">12,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">por unidad</p>
+        <li class="dish" style="--y:434.710">
+          <h3 class="dish__name">RUSTIDO DE POLLO TRADICIONAL<br>CON CIRUELAS Y FRUTOS SECOS</h3>
+          <p class="dish__price">12,00 €</p>
+          <p class="dish__note" style="--ng:11.80">por unidad</p>
         </li>
-        <li class="dish">
-          <div class="dish__head">
-            <h3 class="dish__name">Trufas de chocolate</h3>
-            <p class="dish__price"><data value="8.00">8,00&nbsp;€</data></p>
-          </div>
-          <p class="dish__note">al 70 % | 10 unidades</p>
+        <li class="dish" style="--y:479.730">
+          <h3 class="dish__name">TRUFAS DE CHOCOLATE</h3>
+          <p class="dish__price">8,00 €</p>
+          <p class="dish__note" style="--ng:12.54">al 70 %  |  10 unidades</p>
         </li>
       </ul>
-    </section>
 
-    <footer class="footer">
-      <p class="footer__thanks">Gracias.</p>
-    </footer>
-  </div>
+      <p class="t t--r dish__thanks" style="--r:97.2;--y:530.514;--s:10">Gracias.</p>
+    </div>
+  </section>
+
 </main>
 
 <script type="application/ld+json">

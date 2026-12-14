@@ -1,0 +1,349 @@
+/* Carta Take away de Popina.
+   Reproduce a escala el PDF original de Canva (páginas de 419,25 × 595,5 pt).
+   Cada página es un lienzo con proporción fija: todas las medidas del PDF se
+   expresan en puntos y se convierten a px con la unidad --u (1 pt del diseño). */
+
+@font-face{
+  font-family:"Gibson Thin";
+  src:url("gibson-thin.woff2") format("woff2");
+  font-weight:100; font-style:normal; font-display:swap;
+}
+/* Regular y Medium son los subconjuntos incrustados en el propio PDF */
+@font-face{
+  font-family:"Gibson Carta";
+  src:url("cartas/gibson-regular-carta.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Gibson Carta";
+  src:url("cartas/gibson-medium-carta.woff2") format("woff2");
+  font-weight:500; font-style:normal; font-display:swap;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  background:#0b0b0b;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  background:#0b0b0b;
+  color:#003667;
+  font-family:"Gibson Thin","Lato","Helvetica Neue",Arial,sans-serif;
+  font-weight:100;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+a{color:inherit}
+img{display:block;max-width:100%}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* ---------- Barra del sitio (no forma parte de la carta) ---------- */
+
+.brandbar{
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:calc(8px + env(safe-area-inset-top)) 20px 8px;
+  color:#fff;
+}
+
+.brandbar__brand{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-right:auto;
+  font-size:13px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.brandbar__link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 2px;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:rgba(255,255,255,.7);
+}
+
+.brandbar__link:hover{color:#fff}
+
+.is-embed .brandbar,
+.is-embed .skip{display:none}
+
+.skip{
+  position:absolute;
+  left:-9999px;
+  z-index:9;
+  padding:10px 16px;
+  background:#fff;
+  color:#003667;
+}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- Lienzo de las páginas ---------- */
+
+/* Ancho de página: el mayor posible sin pasar del alto de la ventana,
+   como un visor de PDF (máx. 760 px). */
+.doc{
+  width:min(100%,760px,calc(100svh * 419.25 / 595.5));
+  margin:0 auto;
+  padding-bottom:clamp(12px,3vw,28px);
+}
+
+.page{
+  position:relative;
+  container-type:inline-size;
+  aspect-ratio:419.25 / 595.5;
+  overflow:hidden;
+  background:#fff;
+  margin-bottom:clamp(10px,2vw,20px);
+  box-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+
+.page:last-child{margin-bottom:0}
+
+/* 1 unidad = 1 pt del PDF */
+.page__canvas{
+  position:absolute;
+  inset:0;
+  --u:calc(100cqw / 419.25);
+}
+
+/* Navegadores sin container queries: la misma unidad, calculada desde el ancho
+   de la página que fija .doc. */
+@supports not (container-type:inline-size){
+  .page__canvas{
+    --u:calc(min(100vw,760px,100svh * 419.25 / 595.5) / 419.25);
+  }
+}
+
+/* Texto de una línea, colocado por su línea base (como en el PDF) */
+.t{
+  position:absolute;
+  left:calc(var(--x,0) * var(--u));
+  top:calc(var(--y) * var(--u) - var(--s) * var(--u) * .8);
+  font-size:calc(var(--s) * var(--u));
+  line-height:1;
+  letter-spacing:calc(var(--trk,0) * var(--u));
+  white-space:pre;
+}
+
+/* Variante alineada a la derecha: --r = distancia al borde derecho */
+.t--r{
+  left:auto;
+  right:calc(var(--r) * var(--u));
+}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+/* ---------- Portada ---------- */
+
+.cover__photo{
+  position:absolute;
+  left:0;
+  top:calc(.282 * var(--u));
+  width:calc(422.699 * var(--u));
+  height:auto;
+}
+
+.cover__shadow{
+  position:absolute;
+  pointer-events:none;
+}
+
+.cover__shadow--top{
+  left:calc(329.171 * var(--u));
+  top:calc(181.159 * var(--u));
+  width:calc(67.320 * var(--u));
+  height:calc(95.106 * var(--u));
+}
+
+.cover__shadow--bottom{
+  left:calc(324.380 * var(--u));
+  top:calc(320.350 * var(--u));
+  width:calc(78.579 * var(--u));
+  height:calc(94.866 * var(--u));
+}
+
+.cover__letter{
+  color:#fff;
+  font-family:"Gibson Carta";
+  font-weight:400;
+  letter-spacing:0;
+}
+
+.cover__letter--medium{font-weight:500}
+
+/* ---------- Logotipo «Popina at Home» ---------- */
+
+.wordmark{
+  position:absolute;
+  inset:0;
+  font-family:"Gibson Carta";
+  font-weight:400;
+  font-size:calc(24.667 * var(--u));
+  line-height:1;
+  letter-spacing:calc(7.24 * var(--u));
+  color:#172f53;
+}
+
+.wordmark__part{
+  position:absolute;
+  left:calc(var(--x) * var(--u));
+  top:calc(var(--y) * var(--u) - 24.667 * var(--u) * .8);
+  white-space:pre;
+}
+
+.wordmark__at{
+  position:absolute;
+  left:calc(var(--x) * var(--u));
+  top:calc(var(--y) * var(--u) - var(--s) * var(--u) * .8);
+  font-family:"Gibson Thin";
+  font-weight:100;
+  font-size:calc(var(--s) * var(--u));
+  letter-spacing:calc(1.1 * var(--u));
+  line-height:1;
+}
+
+/* ---------- Página de presentación ---------- */
+
+.intro__photo{
+  position:absolute;
+  top:0;
+  left:0;
+  width:calc(419.25 * var(--u));
+  height:calc(424.012 * var(--u));
+  overflow:hidden;
+}
+
+.intro__photo img{
+  position:absolute;
+  left:calc(-81.391 * var(--u));
+  top:calc(-67.532 * var(--u));
+  width:calc(515.494 * var(--u));
+  max-width:none;
+  height:auto;
+}
+
+/* --y = línea base de la primera línea del párrafo */
+.intro__text{
+  position:absolute;
+  left:calc(77.315 * var(--u));
+  top:calc((var(--y) - 9.26) * var(--u));
+  font-size:calc(10 * var(--u));
+  line-height:calc(12.52 * var(--u));
+  letter-spacing:calc(.697 * var(--u));
+  white-space:pre;
+}
+
+/* Fechas de pedido: cada dato se coloca igual que en el PDF */
+.dates{position:absolute;inset:0}
+
+.intro__note{
+  position:absolute;
+  left:calc(144.319 * var(--u));
+  top:calc(574.334 * var(--u) - 9.333 * var(--u) * .8);
+  font-size:calc(9.333 * var(--u));
+  line-height:1;
+  color:#a8a7a5;
+  white-space:pre;
+}
+
+/* ---------- Carta ---------- */
+
+.dishes{
+  position:absolute;
+  inset:0;
+  list-style:none;
+}
+
+/* Cada plato cuelga de la línea base de su nombre; --y la fija.
+   --lh es el interlineado del nombre medido en el PDF. */
+.dish{
+  --lh:10.647;
+  position:absolute;
+  left:calc(101.5 * var(--u));
+  right:calc(100.9 * var(--u));
+  top:calc((var(--y) - 7.72) * var(--u));
+}
+
+.dish__name{
+  font-family:"Gibson Carta";
+  font-weight:500;
+  font-size:calc(8 * var(--u));
+  line-height:calc(var(--lh) * var(--u));
+  letter-spacing:calc(.545 * var(--u));
+  white-space:pre;
+}
+
+.dish__price{
+  position:absolute;
+  right:0;
+  top:0;
+  font-family:"Gibson Carta";
+  font-weight:400;
+  font-size:calc(8 * var(--u));
+  line-height:calc(10.63 * var(--u));
+  letter-spacing:calc(.545 * var(--u));
+  white-space:pre;
+}
+
+/* --ng = separación entre la última línea del nombre y la nota (en pt).
+   La nota va en flujo detrás del nombre para que los nombres de varias
+   líneas la desplacen lo que corresponda. */
+.dish__note{
+  margin-top:calc((1.32 + var(--ng) - var(--lh)) * var(--u));
+  font-size:calc(8 * var(--u));
+  line-height:1;
+  letter-spacing:calc(.545 * var(--u));
+  white-space:pre;
+}
+
+.dish__thanks{
+  font-size:calc(10 * var(--u));
+  line-height:1;
+  letter-spacing:calc(.697 * var(--u));
+  white-space:pre;
+}
+
+/* ---------- Impresión: una página del PDF por hoja ---------- */
+
+@page{size:419.25pt 595.5pt;margin:0}
+
+@media print{
+  html,body{background:#fff}
+  .brandbar,.skip{display:none}
+  .doc{width:419.25pt;padding:0}
+  .page{
+    width:419.25pt;
+    margin:0;
+    box-shadow:none;
+    break-after:page;
+    page-break-after:always;
+  }
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .page__canvas{--u:1pt}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
